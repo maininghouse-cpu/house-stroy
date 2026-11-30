@@ -257,7 +257,7 @@ function renderGallery(){
  putMeta('meta[property="og:url"]',"content","https://pro-ect.ru/project.html?id="+encodeURIComponent(project.id));
  putMeta('meta[property="og:image"]',"content",project.cover||"https://pro-ect.ru/assets/og-house-stroy.jpg");
  putMeta('meta[name="twitter:card"]',"content","summary_large_image");
- let canonical=document.querySelector('link[rel="canonical"]');if(!canonical){canonical=document.createElement("link");canonical.rel="canonical";document.head.appendChild(canonical);}canonical.href="https://pro-ect.ru/project.html?id="+encodeURIComponent(project.id);
+ let canonical=document.querySelector('link[rel="canonical"]');if(!canonical){canonical=document.createElement("link");canonical.rel="canonical";document.head.appendChild(canonical);}canonical.href="https://pro-ect.ru/project-"+encodeURIComponent(project.id)+".html";
  let schema=document.getElementById("projectSeoSchema");if(!schema){schema=document.createElement("script");schema.type="application/ld+json";schema.id="projectSeoSchema";document.head.appendChild(schema);}
  schema.textContent=JSON.stringify({"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":seoTitle,"description":seoDescription,"url":canonical.href,"image":project.cover||undefined,"isPartOf":{"@type":"WebSite","name":"HOUSE STROY","url":"https://pro-ect.ru/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://pro-ect.ru/"},{"@type":"ListItem","position":2,"name":"Проекты домов","item":"https://pro-ect.ru/projects.html"},{"@type":"ListItem","position":3,"name":project.name,"item":canonical.href}]}]});
  const prev=all[index-1],next=all[index+1];
