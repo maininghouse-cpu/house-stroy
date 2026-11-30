@@ -63,4 +63,6 @@ document.querySelector('#callbackForm').addEventListener('submit',async e=>{
   submitButton.innerHTML='Отправить заявку <span aria-hidden="true">↗</span>';
  }
 });
+const staticProjectMatch=location.pathname.match(/project-[0-9a-f-]{36}\\.html$/i);
+if(staticProjectMatch){const galleryScript=document.createElement('script');galleryScript.src='assets/project-gallery.js?v=20261130-gallery1';document.body.appendChild(galleryScript);}
 })();
