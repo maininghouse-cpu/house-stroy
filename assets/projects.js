@@ -78,6 +78,12 @@ function render(){
 function filterSetup(){
  const ids=["nameSearch","areaMin","areaMax","priceMin","priceMax","floorFilter","buildType"];
  if(!document.getElementById("areaMin"))return null;
+ const seoMain=document.querySelector("main");
+ const defaultType=seoMain?.dataset.seoFilterType||"";
+ const defaultFloors=seoMain?.dataset.seoFilterFloors||"";
+ const typeSelect=document.getElementById("buildType"),floorSelect=document.getElementById("floorFilter");
+ if(typeSelect&&defaultType)typeSelect.value=defaultType;
+ if(floorSelect&&defaultFloors)floorSelect.value=defaultFloors;
  const run=()=>{
   const v=id=>document.getElementById(id)?.value||"";
   ["buildType","floorFilter"].forEach(id=>{const el=document.getElementById(id);if(el)el.classList.toggle("is-selected",!!el.value);});
@@ -103,6 +109,8 @@ function filterSetup(){
  const reset=document.getElementById("resetFilters");
  if(reset)reset.addEventListener("click",()=>{
   ids.forEach(id=>{const el=document.getElementById(id);if(el)el.value="";});
+  if(typeSelect&&defaultType)typeSelect.value=defaultType;
+  if(floorSelect&&defaultFloors)floorSelect.value=defaultFloors;
   run();
  });
  return run;
