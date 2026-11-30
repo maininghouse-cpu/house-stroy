@@ -1,7 +1,7 @@
 (function(){
 "use strict";
 const FALLBACK=[];
-const CACHE_KEY="house-stroy-public-projects-v2";
+const CACHE_KEY="house-stroy-public-projects-v3";
 let cache=FALLBACK;
 let hasCachedProjects=false;
 function readCache(){try{const saved=JSON.parse(localStorage.getItem(CACHE_KEY)||"null");if(saved&&Array.isArray(saved.projects)){cache=saved.projects;hasCachedProjects=cache.length>0;return true;}}catch(e){console.warn("Project cache:",e);}return false;}
