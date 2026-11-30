@@ -8,7 +8,7 @@ function readCache(){try{const saved=JSON.parse(localStorage.getItem(CACHE_KEY)|
 function writeCache(projects){try{localStorage.setItem(CACHE_KEY,JSON.stringify({savedAt:Date.now(),projects}));}catch(e){console.warn("Project cache storage:",e);}}
 const sb=window.houseStroyClient;
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function money(n){const value=Number(n);return (Number.isFinite(value)?value:0).toLocaleString("ru-RU").replace(/[\u00a0\u202f]/g," ")+" руб."; }
+function money(n){const value=Number(n);return n===null||n===undefined||!Number.isFinite(value)||value<=0?"Стоимость уточняйте":value.toLocaleString("ru-RU").replace(/[\u00a0\u202f]/g," ")+" руб."; }
 function publicUrl(path){try{return path&&sb?sb.storage.from("project-media").getPublicUrl(path).data.publicUrl:"";}catch(e){console.warn("Project image URL:",e);return "";}}
 function mapRow(row,mediaRows){
  const spec=row.specifications&&typeof row.specifications==="object"?row.specifications:{};
@@ -23,8 +23,8 @@ function mapRow(row,mediaRows){
   description:row.description||row.short_description||"",
   sipDescription:spec.sip_description||row.description||row.short_description||"",
   frameDescription:spec.frame_description||row.description||row.short_description||"",
-  sipPrice:Number(spec.sip_price)||basePrice,
-  framePrice:Number(spec.frame_price)||basePrice,
+  sipPrice:spec.sip_price!==undefined&&spec.sip_price!==null?(Number(spec.sip_price)>0?Number(spec.sip_price):null):(basePrice||null),
+  framePrice:spec.frame_price!==undefined&&spec.frame_price!==null?(Number(spec.frame_price)>0?Number(spec.frame_price):null):(basePrice||null),
   price:basePrice,totalArea:Number(row.total_area)||0,livingArea:Number(row.living_area)||0,
   dimensions:spec.dimensions||"",floors:Number(row.floors)||1,
   bedrooms:Number(row.bedrooms)||0,bathrooms:Number(row.bathrooms)||0,
@@ -52,8 +52,8 @@ function get(){return cache;}
 window.HouseProjects={get,load};
 function selectedType(){return document.getElementById("buildType")?.value||"";}
 function priceFor(p,type=selectedType()){
- if(type==="sip")return p.sipPrice||p.price;
- if(type==="frame")return p.framePrice||p.price;
+ if(type==="sip")return p.sipPrice;
+ if(type==="frame")return p.framePrice;
  const values=[p.sipPrice,p.framePrice].map(Number).filter(n=>n>0);
  return values.length?Math.min(...values):(Number(p.price)||0);
 }
@@ -82,14 +82,15 @@ function filterSetup(){
   const v=id=>document.getElementById(id)?.value||"";
   ["buildType","floorFilter"].forEach(id=>{const el=document.getElementById(id);if(el)el.classList.toggle("is-selected",!!el.value);});
   const query=v("nameSearch").trim().toLocaleLowerCase("ru-RU").replace(/ё/g,"е").replace(/\s+/g," ");
-  const found=cache.filter(p=>
-   (!query||String(p.name||"").toLocaleLowerCase("ru-RU").replace(/ё/g,"е").includes(query))&&
+  const found=cache.filter(p=>{
+   const selectedPrice=priceFor(p,v("buildType"));
+   return (!query||String(p.name||"").toLocaleLowerCase("ru-RU").replace(/ё/g,"е").includes(query))&&
    (!v("areaMin")||p.totalArea>=Number(v("areaMin")))&&
    (!v("areaMax")||p.totalArea<=Number(v("areaMax")))&&
-   (!v("priceMin")||priceFor(p,v("buildType"))>=Number(v("priceMin")))&&
-   (!v("priceMax")||priceFor(p,v("buildType"))<=Number(v("priceMax")))&&
-   (!v("floorFilter")||p.floors===Number(v("floorFilter")))
-  );
+   (!v("priceMin")||(selectedPrice!=null&&selectedPrice>=Number(v("priceMin"))))&&
+   (!v("priceMax")||(selectedPrice!=null&&selectedPrice<=Number(v("priceMax"))))&&
+   (!v("floorFilter")||p.floors===Number(v("floorFilter")));
+  });
   const list=document.querySelector("[data-project-list]");
   if(list)list.innerHTML=found.map(card).join("")||"<p>Подходящих проектов не найдено.</p>";
   const count=document.getElementById("foundCount");
