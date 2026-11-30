@@ -2,7 +2,10 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Проект — HOUSE STROY</title><link rel="stylesheet" href="assets/style.css?v=20261112-seasons">
+<title>Проекты загородных домов — HOUSE STROY</title>
+<meta name="description" content="Подробная информация о проекте загородного дома HOUSE STROY: планировка, площадь, этажность, фотографии и стоимость строительства по СИП- и каркасной технологии.">
+<link rel="canonical" href="https://pro-ect.ru/projects.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="HOUSE STROY"><meta property="og:title" content="Проекты загородных домов — HOUSE STROY"><meta property="og:description" content="Планировки, характеристики, фотографии и стоимость строительства загородных домов."><link rel="stylesheet" href="assets/style.css?v=20261112-seasons">
 <style>
 .detail{max-width:1120px;margin:50px auto;padding:0 24px}
 .detail-hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start}
@@ -243,7 +246,7 @@ function renderGallery(){
  if(index<0){root.innerHTML="<h1>Проект не найден</h1>";return;}
  project=all[index];
  // Dynamic SEO for each individual project URL.
- const seoTitle=(project.name||"Проект дома")+" — проект дома из СИП-панелей и каркасный дом | HOUSE STROY";
+ const seoTitle="Проект дома "+(project.name||"")+" — планировка, площадь и стоимость строительства | HOUSE STROY";
  const seoDescription=((project.description||"Проект загородного дома HOUSE STROY.")+" Площадь: "+project.totalArea+" м². "+project.floors+" этаж(а). "+project.bedrooms+" спальни, "+project.bathrooms+" санузла. Планировки, фасады и стоимость строительства.").replace(/\s+/g," ").slice(0,300);
  document.title=seoTitle;
  const putMeta=(selector,attr,value)=>{let el=document.querySelector(selector);if(!el){el=document.createElement("meta");const m=selector.match(/\[(name|property)="([^"]+)"\]/);el.setAttribute(m[1],m[2]);document.head.appendChild(el);}el.setAttribute(attr,value);};
