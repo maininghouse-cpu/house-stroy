@@ -31,6 +31,13 @@
  async function init(){
   const anchor=document.querySelector(".project-seo-grid");
   if(!anchor)return;
+  // Put the existing full photo/plan gallery first, so opening a project
+  // takes visitors straight to its images rather than the SEO summary.
+  const existingGallery=document.querySelector(".project-gallery-section");
+  if(existingGallery){
+   anchor.parentNode.insertBefore(existingGallery,anchor);
+   return;
+  }
   const section=document.createElement("section");section.className="project-gallery-live";section.innerHTML="<h2>Фотографии и изображения проекта</h2><p class='gallery-intro'>Загружаем 3D-визуализации, планировки, фасады и фотографии проекта…</p>";
   anchor.insertAdjacentElement("afterend",section);
   try{
