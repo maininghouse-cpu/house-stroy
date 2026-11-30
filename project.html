@@ -156,7 +156,7 @@
 </div>
 <script src="assets/site.js?v=20261112-theme-fix1"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="assets/supabase-config.js?v=20261112-5"></script><script src="assets/projects.js?v=20261130-prices"></script>
+<script src="assets/supabase-config.js?v=20261112-5"></script><script src="assets/projects.js?v=20261130-prices-v2"></script>
 <script>
 const params=new URLSearchParams(location.search),root=document.getElementById("content");
 let allSlides=[],lightboxSlides=[],slideIndex=0,project,activeBuildType="sip";
@@ -265,11 +265,11 @@ function renderGallery(){
  document.getElementById("cover").onclick=()=>{if(project.cover)openLightbox(0,[{src:project.cover,category:"cover"},...allSlides.filter(s=>s.src!==project.cover)]);};
  renderGallery();
  const buildTypeButtons=[...document.querySelectorAll("[data-build-type]")];
- const buildTypePrice=type=>{const n=Number(type==="sip"?project.sipPrice:project.framePrice);return n>0?n:Number(project.price||0);};
+ const buildTypePrice=type=>{const n=Number(type==="sip"?project.sipPrice:project.framePrice);return n>0?n:null;};
  const buildTypeDescription=type=>type==="sip"?(project.sipDescription||project.description):type==="frame"?(project.frameDescription||project.description):project.description;
- function setBuildType(type){const chosen=type==="frame"?"frame":"sip";activeBuildType=chosen;buildTypeButtons.forEach(b=>{const active=b.dataset.buildType===chosen;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));});const desc=buildTypeDescription(chosen),price=buildTypePrice(chosen).toLocaleString("ru-RU").replace(/[\u00a0\u202f]/g," ")+" руб.";document.getElementById("projectHeroDescription").textContent=desc;document.getElementById("projectHeroPrice").textContent=price;const about=document.querySelector("[data-info-panel=about] p");if(about)about.textContent=desc;const url=new URL(location.href);url.searchParams.set("type",chosen);history.replaceState(null,"",url);}
+ function setBuildType(type){const chosen=type==="frame"?"frame":"sip";activeBuildType=chosen;buildTypeButtons.forEach(b=>{const active=b.dataset.buildType===chosen;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));});const desc=buildTypeDescription(chosen),amount=buildTypePrice(chosen),price=amount?amount.toLocaleString("ru-RU").replace(/[\u00a0\u202f]/g," ")+" руб.":"Стоимость уточняйте";document.getElementById("projectHeroDescription").textContent=desc;document.getElementById("projectHeroPrice").textContent=price;const about=document.querySelector("[data-info-panel=about] p");if(about)about.textContent=desc;const url=new URL(location.href);url.searchParams.set("type",chosen);history.replaceState(null,"",url);}
  buildTypeButtons.forEach(b=>b.addEventListener("click",()=>setBuildType(b.dataset.buildType)));
- const initialType=params.get("type")||(Number(project.sipPrice||project.price)<=Number(project.framePrice||project.price)?"sip":"frame");setBuildType(initialType);
+ const initialType=params.get("type")||(project.sipPrice&&project.framePrice?(project.sipPrice<=project.framePrice?"sip":"frame"):(project.sipPrice?"sip":"frame"));setBuildType(initialType);
 
  // Information tabs directly below the project photo gallery
  const infoMarkup = '<div class="project-info-tabs" role="tablist" aria-label="Информация о проекте"><button type="button" class="project-info-tab active" data-info-tab="about" aria-selected="true">О проекте</button><button type="button" class="project-info-tab" data-info-tab="package" aria-selected="false">Комплектация</button><button type="button" class="project-info-tab" data-info-tab="escrow" aria-selected="false">Ипотека с эскроу</button></div>'+
